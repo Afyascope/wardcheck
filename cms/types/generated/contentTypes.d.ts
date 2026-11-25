@@ -690,6 +690,62 @@ export interface ApiTagTag extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiTopicTopic extends Struct.CollectionTypeSchema {
+  collectionName: 'topics';
+  info: {
+    description: 'Discovered editorial topics for the WardCheck website.';
+    displayName: 'WardCheck Topic';
+    pluralName: 'topics';
+    singularName: 'topic';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    category: Schema.Attribute.Enumeration<
+      [
+        'career_opportunity',
+        'education_training',
+        'digital_health',
+        'health_workforce',
+      ]
+    > &
+      Schema.Attribute.DefaultTo<'career_opportunity'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    discoveredAt: Schema.Attribute.DateTime;
+    editorialStatus: Schema.Attribute.Enumeration<
+      [
+        'discovered',
+        'under_review',
+        'approved',
+        'rejected',
+        'converted_to_article',
+      ]
+    > &
+      Schema.Attribute.DefaultTo<'discovered'>;
+    fingerprint: Schema.Attribute.Text & Schema.Attribute.Unique;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::topic.topic'> &
+      Schema.Attribute.Private;
+    originalityScore: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    region: Schema.Attribute.Enumeration<['kenya', 'east_africa']> &
+      Schema.Attribute.DefaultTo<'kenya'>;
+    relevanceScore: Schema.Attribute.Integer;
+    researchNotes: Schema.Attribute.Text;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    sourceReferences: Schema.Attribute.JSON;
+    timelinessScore: Schema.Attribute.Integer;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiWorkplaceGuideWorkplaceGuide
   extends Struct.CollectionTypeSchema {
   collectionName: 'workplace_guides';
@@ -1245,6 +1301,7 @@ declare module '@strapi/strapi' {
       'api::category.category': ApiCategoryCategory;
       'api::salary-guide.salary-guide': ApiSalaryGuideSalaryGuide;
       'api::tag.tag': ApiTagTag;
+      'api::topic.topic': ApiTopicTopic;
       'api::workplace-guide.workplace-guide': ApiWorkplaceGuideWorkplaceGuide;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
