@@ -4,8 +4,8 @@
   "info": {
     "singularName": "topic",
     "pluralName": "topics",
-    "displayName": "WardCheck Topic",
-    "description": "Discovered editorial topics for the WardCheck website."
+    "displayName": "Topic",
+    "description": "Search questions and queries used to plan WardCheck articles."
   },
   "options": {
     "draftAndPublish": true
@@ -16,64 +16,34 @@
       "type": "string",
       "required": true
     },
-    "slug": {
-      "type": "uid",
-      "targetField": "title",
-      "required": true
-    },
-    "description": {
-      "type": "text"
+    "source": {
+      "type": "enumeration",
+      "enum": [
+        "answer_the_public",
+        "also_asked",
+        "google_autocomplete",
+        "google_people_also_ask",
+        "google_trends",
+        "manual",
+        "other"
+      ]
     },
     "category": {
       "type": "enumeration",
       "enum": [
-        "career_opportunity",
-        "education_training",
-        "digital_health",
-        "health_workforce"
-      ],
-      "default": "career_opportunity"
+        "healthcare_careers",
+        "healthcare_education",
+        "healthcare_employment",
+        "clinical_practice",
+        "healthcare_information",
+        "other"
+      ]
     },
-    "region": {
-      "type": "enumeration",
-      "enum": [
-        "kenya",
-        "east_africa"
-      ],
-      "default": "kenya"
-    },
-    "relevanceScore": {
-      "type": "integer"
-    },
-    "timelinessScore": {
-      "type": "integer"
-    },
-    "originalityScore": {
-      "type": "integer"
-    },
-    "sourceReferences": {
-      "type": "json"
-    },
-    "fingerprint": {
-      "type": "text",
-      "unique": true
-    },
-    "editorialStatus": {
-      "type": "enumeration",
-      "enum": [
-        "discovered",
-        "under_review",
-        "approved",
-        "rejected",
-        "converted_to_article"
-      ],
-      "default": "discovered"
-    },
-    "researchNotes": {
-      "type": "text"
-    },
-    "discoveredAt": {
-      "type": "datetime"
+    "article": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::article.article",
+      "inversedBy": "topic"
     }
   }
 }

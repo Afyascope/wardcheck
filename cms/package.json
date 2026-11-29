@@ -16,7 +16,11 @@
     "typecheck:admin": "tsc -p src/admin/tsconfig.json --noEmit",
     "typecheck:server": "tsc --noEmit",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "backup:topics": "node scripts/migrate-topic-refactor.js --backup-only",
+    "migrate:topics": "node scripts/migrate-topic-refactor.js --migrate",
+    "verify:topics": "node scripts/migrate-topic-refactor.js --verify",
+    "test:topic-lifecycle": "npm run build && node scripts/test-topic-lifecycle.js"
   },
   "dependencies": {
     "@strapi/database": "5.51.2",

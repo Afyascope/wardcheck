@@ -474,6 +474,7 @@ export interface ApiArticleArticle extends Struct.CollectionTypeSchema {
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     tags: Schema.Attribute.Relation<'manyToMany', 'api::tag.tag'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+    topic: Schema.Attribute.Relation<'oneToOne', 'api::topic.topic'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -693,8 +694,8 @@ export interface ApiTagTag extends Struct.CollectionTypeSchema {
 export interface ApiTopicTopic extends Struct.CollectionTypeSchema {
   collectionName: 'topics';
   info: {
-    description: 'Discovered editorial topics for the WardCheck website.';
-    displayName: 'WardCheck Topic';
+    description: 'Search questions and queries used to plan WardCheck articles.';
+    displayName: 'Topic';
     pluralName: 'topics';
     singularName: 'topic';
   };
@@ -702,43 +703,35 @@ export interface ApiTopicTopic extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    article: Schema.Attribute.Relation<'oneToOne', 'api::article.article'>;
     category: Schema.Attribute.Enumeration<
       [
-        'career_opportunity',
-        'education_training',
-        'digital_health',
-        'health_workforce',
+        'healthcare_careers',
+        'healthcare_education',
+        'healthcare_employment',
+        'clinical_practice',
+        'healthcare_information',
+        'other',
       ]
-    > &
-      Schema.Attribute.DefaultTo<'career_opportunity'>;
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    description: Schema.Attribute.Text;
-    discoveredAt: Schema.Attribute.DateTime;
-    editorialStatus: Schema.Attribute.Enumeration<
-      [
-        'discovered',
-        'under_review',
-        'approved',
-        'rejected',
-        'converted_to_article',
-      ]
-    > &
-      Schema.Attribute.DefaultTo<'discovered'>;
-    fingerprint: Schema.Attribute.Text & Schema.Attribute.Unique;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::topic.topic'> &
       Schema.Attribute.Private;
-    originalityScore: Schema.Attribute.Integer;
     publishedAt: Schema.Attribute.DateTime;
-    region: Schema.Attribute.Enumeration<['kenya', 'east_africa']> &
-      Schema.Attribute.DefaultTo<'kenya'>;
-    relevanceScore: Schema.Attribute.Integer;
-    researchNotes: Schema.Attribute.Text;
-    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
-    sourceReferences: Schema.Attribute.JSON;
-    timelinessScore: Schema.Attribute.Integer;
+    source: Schema.Attribute.Enumeration<
+      [
+        'answer_the_public',
+        'also_asked',
+        'google_autocomplete',
+        'google_people_also_ask',
+        'google_trends',
+        'manual',
+        'other',
+      ]
+    >;
     title: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
