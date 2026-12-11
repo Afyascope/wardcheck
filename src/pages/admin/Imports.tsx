@@ -29,13 +29,15 @@ export default function AdminImports() {
 
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const { data: detail } = useGetImportDetail(selectedId!, { query: { enabled: !!selectedId } });
-  const { data: errors } = useGetImportErrors(selectedId!, { query: { enabled: !!selectedId } });
+  const { data: errors } = useGetImportErrors(selectedId, undefined, {
+    query: { enabled: !!selectedId },
+  });
 
   return (
     <AdminLayout>
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-3xl font-bold text-foreground">KMPDC Import History</h1>
-        <Button onClick={() => startSync.mutateAsync({})} disabled={startSync.isPending}>
+        <Button onClick={() => startSync.mutateAsync()} disabled={startSync.isPending}>
           {startSync.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <RefreshCw className="w-4 h-4 mr-2" />}
           Start New Sync
         </Button>
@@ -84,7 +86,7 @@ export default function AdminImports() {
                         <Eye className="w-4 h-4" />
                       </Button>
                       {h.status === "failed" && (
-                        <Button size="sm" variant="outline" onClick={() => retryImport.mutate({ historyId: h.id })}>
+                        <Button size="sm" variant="outline" onClick={() => retryImport.mutate({ id: h.id })}>
                           <RefreshCw className="w-4 h-4" />
                         </Button>
                       )}
@@ -121,11 +123,11 @@ export default function AdminImports() {
                   {detail.errorMessage}
                 </div>
               )}
-              {errors && errors.length > 0 && (
+              {errors && errors.items.length > 0 && (
                 <div>
-                  <h3 className="font-semibold mb-2">Errors ({errors.length})</h3>
+                  <h3 className="font-semibold mb-2">Errors ({errors.items.length})</h3>
                   <div className="max-h-60 overflow-auto space-y-2">
-                    {errors.map((e) => (
+                    {errors.items.map((e) => (
                       <div key={e.id} className="p-3 border rounded-lg text-sm">
                         <div className="font-medium">{e.stage}{e.source ? ` — ${e.source}` : ""}</div>
                         <div className="text-muted-foreground">{e.message}</div>

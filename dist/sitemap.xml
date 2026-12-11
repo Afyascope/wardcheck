@@ -2,37 +2,277 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.wardcheck.co.ke/</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.wardcheck.co.ke/about</loc>
-    <lastmod>2026-07-30</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://www.wardcheck.co.ke/news</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/workforce</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/salary</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/policy</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/research</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/opinion</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/careers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/facilities</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/reported-facilities</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/no-reports</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/reports</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/salary</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/career</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/workplace</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/about</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/privacy</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/terms</loc>
-    <lastmod>2026-07-30</lastmod>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/contact</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/sample-understanding-healthcare-employment-contract</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/clear-clinical-handover-reduces-errors</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/ask-three-questions-before-taking-over-a-patient</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/behind-gates-nairobi-level-5-facilities</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/why-kenyan-healthcare-workers-reconsidering-future</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/costly-mistakes-navigating-shif-transition-kenya</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/navigating-new-shif-transition-kenya</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/navigating-clinical-burnout-east-africa</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/clinical-officer-locum-pay-in-kenya-what-you-should-know-before-taking-a-shift</loc>
+    <lastmod>2026-08-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/clinical-officer-salary-expectations-in-kenya-what-should-you-expect</loc>
+    <lastmod>2026-08-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/what-should-be-in-a-healthcare-employment-contract-in-kenya</loc>
+    <lastmod>2026-08-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/blog/how-to-evaluate-a-hospital-before-accepting-a-job-in-kenya</loc>
+    <lastmod>2026-08-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/healthcare-careers</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/health-financing-policy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/clinical-practice</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/nurses</loc>
+    <lastmod>2026-08-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/clinical-officers</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/workplace</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/salary</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/category/career</loc>
+    <lastmod>2026-08-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/salary/healthcare-salary-benchmarks-kenya-2026</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.wardcheck.co.ke/contact</loc>
-    <lastmod>2026-07-30</lastmod>
+    <loc>https://www.wardcheck.co.ke/guides/career/transition-clinical-practice-to-health-tech-kenya</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/workplace/sample-salary-delay-workplace-guide</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/workplace/when-two-seniors-give-you-different-instructions</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.wardcheck.co.ke/guides/workplace/navigating-county-health-board-postings-kenya</loc>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/1st-rongai-pediatric-clinic</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -962,7 +1202,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/advanced-care-diagnostic-and-renal-dialysis-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -2744,7 +2984,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/alliance-medical-centre-ltd-garissa</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -3788,7 +4028,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/appex-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -4208,7 +4448,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/ashburn-community-nursing-home</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -4346,7 +4586,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/aster-point-hospital-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -4442,7 +4682,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/athi-river-shalom-community-hospital</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -8600,7 +8840,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/burnt-forest-dental-clinic</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -8732,7 +8972,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/busia-healthcare-services-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -11786,7 +12026,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/cityscope-medical-centre-limited</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -12314,7 +12554,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/county-medical-centre-embu-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -15842,7 +16082,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/eliss-medical-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -16844,7 +17084,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/equator-medical-services-ltd-luanda</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -17786,7 +18026,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/eshisiru-medical-cottage</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -18386,7 +18626,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/famlife-medicare-centre-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -19178,7 +19418,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/furaha-medical-care</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -23492,7 +23732,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/helfen-medical-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -23528,7 +23768,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/hema-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -23942,7 +24182,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/homepearl-medical-clinic</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -26456,7 +26696,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/jambo-medical-clinic-kanamai</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -26516,7 +26756,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/jamii-medical-centre-embakasi</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32594,7 +32834,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kasarani-maternity-nursing-home</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -32816,7 +33056,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/katani-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -33500,7 +33740,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kayole-hospital-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -33662,7 +33902,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kehancha-mother-child-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -34022,7 +34262,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kenyatta-national-hospital</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -35942,7 +36182,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kileleshwa-medical-plaza</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -36116,7 +36356,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kilome-mnh-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -36572,7 +36812,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kimwanga-medical-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -38042,7 +38282,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/kisii-galaxy-imaging-and-diagnostics-solutions-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -41144,7 +41384,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/lans-medical-clinics</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -42248,7 +42488,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/link-specialized-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -43568,7 +43808,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/luton-medical-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -43604,7 +43844,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/luxesmile-dental-clinic-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -45776,7 +46016,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/manyani-dispensary</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -47090,7 +47330,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/matata-nursing-home</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -47930,7 +48170,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/mbitini-rehema-community-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48344,7 +48584,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/medication-therapy-management-limited-mtm</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48674,7 +48914,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/medverse-community-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48770,7 +49010,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/melchizedek-hospital-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -48842,7 +49082,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/memon-medical-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -49100,7 +49340,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/meridian-equator-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -49520,7 +49760,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/midhill-nursing-home</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -50162,7 +50402,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/mission-care-nursing-home-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -51788,7 +52028,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/mt-sinai-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -53588,7 +53828,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/muthale-mission-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56258,7 +56498,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/naxville-medical-center</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -58034,7 +58274,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/ngong-rapha-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -59756,7 +59996,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/nyambene-clinical-services-and-nursing-home</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -60596,7 +60836,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/oakwood-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -60620,7 +60860,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/oasis-doctors-plaza-kakamega-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -61718,7 +61958,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/onewaywise-health-services-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -61838,7 +62078,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/opengates-healthcare</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -63992,7 +64232,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/port-florence-community-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -65654,7 +65894,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/realcare-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -65858,7 +66098,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/reliance-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -65906,7 +66146,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/remnant-digital-clinic</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66062,7 +66302,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/rfh-healthcare-hospital-ruaka</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66074,7 +66314,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/rfh-healthcare-kiambu-road</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66704,7 +66944,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/romieva-medical-centre-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -69698,7 +69938,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/shifah-hospital-and-dialysis-center-annex-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -70520,7 +70760,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/simbiri-nan-bell-community-health-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -71042,7 +71282,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/skylarmat-medical-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -71342,7 +71582,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/solaya-medical-center-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-10-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -72188,7 +72428,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/st-anthony-catholic-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -72374,7 +72614,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/st-cornels-medical-centre-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -72668,7 +72908,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/st-jairus-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -73592,7 +73832,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/st-patrick-healthcare-centre-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74030,7 +74270,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/star-general-medical-centre</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74300,7 +74540,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/sucos-hospital</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -74450,7 +74690,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/summit-orthopedics-and-surgical-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -75656,7 +75896,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/tendercare-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -76850,7 +77090,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/the-lifeline-group-of-hospitals-limited-kahawa-wendani</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -77138,13 +77378,13 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/the-nairobi-womens-hospital-adams</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/the-nairobi-womens-hospital-hurlingham</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -77162,7 +77402,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/the-nairobi-womens-hospital-nakuru</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -77750,13 +77990,13 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/thika-nursing-home-hospital-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/thika-nursing-homes-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -78524,7 +78764,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/toric-s-nursing-home</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -78776,13 +79016,13 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/trinity-care-centre-ltd</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/trinity-care-centre-ngong-town</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -80048,7 +80288,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/universal-family-health-services</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -80348,7 +80588,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/ushirika-elite-hospital-limited</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-07-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -82328,7 +82568,7 @@
   </url>
   <url>
     <loc>https://www.wardcheck.co.ke/facility/west-side-healthcare-malaba</loc>
-    <lastmod>2026-07-18</lastmod>
+    <lastmod>2026-08-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

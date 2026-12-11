@@ -7,17 +7,23 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function getReportBadgeClasses(count: number): string {
+  const base =
+    "inline-flex items-center border px-2 py-0.5 text-[0.7rem] font-semibold leading-5";
   if (count <= 0) {
-    return "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700";
+    return `${base} border-sage-deep bg-sage text-forest`;
   }
   if (count <= 2) {
-    return "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 border border-red-200 text-red-700";
+    return `${base} border-signal/20 bg-signal/5 text-signal`;
   }
   if (count <= 5) {
-    return "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 border border-red-300 text-red-800";
+    return `${base} border-signal/30 bg-signal/10 text-signal`;
   }
   if (count <= 9) {
-    return "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-200 border border-red-400 text-red-900";
+    return `${base} border-signal/40 bg-signal/15 text-[#7e241f]`;
   }
-  return "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-300 border border-red-500 text-red-900";
+  return `${base} border-signal/50 bg-signal/20 text-[#6b1d19]`;
+}
+
+export function formatReportCount(count: number): string {
+  return `${count.toLocaleString()} report${count === 1 ? "" : "s"}`;
 }

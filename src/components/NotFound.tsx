@@ -4,7 +4,7 @@ import { useSeo } from "@/hooks/use-seo";
 
 export function NotFoundPage() {
   useSeo({
-    title: "Page Not Found | WardCheck",
+    title: "Page not found | WardCheck",
     description: "The page you are looking for does not exist or has been moved.",
     path: "/404",
     robots: "noindex,follow",
@@ -12,34 +12,27 @@ export function NotFoundPage() {
 
   return (
     <AppLayout>
-      <div className="flex-1 flex items-center justify-center px-6 py-20">
-        <div className="max-w-lg text-center">
-          <h1 className="text-5xl font-bold tracking-tight">404</h1>
-          <h2 className="mt-4 text-2xl font-semibold">Page Not Found</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            The page you're looking for doesn't exist or may have been moved.
-            If you entered the address manually, please check the URL and try again.
+      <div className="editorial-container flex min-h-[55vh] items-center py-16">
+        <div className="max-w-xl border-t-2 border-forest pt-5">
+          <p className="text-sm font-semibold text-forest">404</p>
+          <h1 className="mt-2 font-serif text-4xl font-medium text-ink sm:text-5xl">
+            This page is not on the record.
+          </h1>
+          <p className="mt-3 text-base leading-7 text-slate-soft">
+            The address may have changed or the page may have been removed. The news desk
+            and facility register are still open.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <Link
-              to="/"
-              className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:opacity-90 transition"
-            >
-              Return Home
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/" className="btn-forest">
+              Return home
             </Link>
-            <Link
-              to="/search"
-              className="inline-flex items-center justify-center rounded-lg border px-5 py-3 font-medium hover:bg-muted transition"
-            >
-              Search Facilities
+            <Link href="/search" className="btn-outline-ink">
+              Search facilities
             </Link>
           </div>
-          <p className="mt-8 text-sm text-muted-foreground">
+          <p className="mt-6 text-sm text-slate-soft">
             Need help?{" "}
-            <a
-              href="mailto:support@wardcheck.co.ke"
-              className="text-primary hover:underline"
-            >
+            <a href="mailto:support@wardcheck.co.ke" className="font-semibold text-forest hover:underline">
               support@wardcheck.co.ke
             </a>
           </p>

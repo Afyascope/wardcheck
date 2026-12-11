@@ -1,129 +1,125 @@
 import { Link } from "wouter";
-import { ArrowRight, BookOpen, Compass, Wallet, Users } from "lucide-react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { ArticleCard } from "@/components/editorial/ArticleCard";
-import { FullPageLoader } from "@/components/ui/loaders";
 import { useCmsGuides } from "@/hooks/useCms";
-import { useSeo, ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "@/hooks/use-seo";
+import { useSeo, ORGANIZATION_SCHEMA, createBreadcrumbSchema } from "@/hooks/use-seo";
 import { getCmsImageUrl } from "@/lib/cms";
-import { GUIDE_KINDS, type GuideKindMeta } from "@/lib/guides";
-
-const guideIcons: Record<GuideKindMeta["kind"], typeof Wallet> = {
-  salary: Wallet,
-  career: Compass,
-  workplace: Users,
-};
+import { estimateReadingTime } from "@/lib/editorial";
+import { GUIDE_KINDS } from "@/lib/guides";
 
 export default function GuidesOverview() {
   const salary = useCmsGuides("salary", 3);
   const career = useCmsGuides("career", 3);
   const workplace = useCmsGuides("workplace", 3);
 
-  const kindQueries = {
-    salary,
-    career,
-    workplace,
-  };
-
+  const kindQueries = { salary, career, workplace };
   const anyLoading = GUIDE_KINDS.some((guide) => kindQueries[guide.kind].isLoading);
   const anyError = GUIDE_KINDS.some((guide) => kindQueries[guide.kind].isError);
 
   useSeo({
     title: "Guides | WardCheck",
     description:
-      "Salary guides, career guides, and workplace guides for healthcare professionals in Kenya.",
+      "Salary guides, career guides and workplace guides for healthcare professionals in Kenya.",
     path: "/guides",
     keywords: "healthcare career guides, salary guides Kenya, workplace guides",
-    jsonLd: [ORGANIZATION_SCHEMA, WEBSITE_SCHEMA],
+    jsonLd: [
+      ORGANIZATION_SCHEMA,
+      createBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/guides" },
+      ]),
+    ],
   });
 
   return (
     <AppLayout>
       <div className="flex-1">
-        <section className="border-b bg-muted/20 py-12 px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary mb-4">
-              <BookOpen className="h-3.5 w-3.5" />
-              WardCheck Guides
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground">
-              Guides
+        <section className="border-b border-rule bg-sage/40">
+          <div className="editorial-container py-8 lg:py-12">
+            <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Guides" }]} />
+            <p className="text-sm font-semibold text-forest">Practical guidance</p>
+            <h1 className="display-lg mt-3 max-w-3xl text-ink">
+              Guides for a clearer career in healthcare.
             </h1>
-            <p className="mt-3 text-lg text-muted-foreground leading-relaxed max-w-2xl">
-              Practical guides for healthcare professionals — from salary expectations to
-              choosing a good employer.
+            <p className="mt-4 max-w-2xl text-lg leading-7 text-slate-soft">
+              Salary expectations, contract checks and workplace questions for healthcare
+              professionals in Kenya.
             </p>
           </div>
         </section>
 
-        <section className="py-12 px-4">
-          <div className="max-w-4xl mx-auto">
-            {anyLoading ? (
-              <FullPageLoader />
-            ) : anyError ? (
-              <div className="rounded-xl border bg-card p-12 text-center shadow-sm">
-                <BookOpen className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                <h2 className="text-xl font-bold text-foreground mb-2">
-                  Guides are currently unavailable
-                </h2>
-                <p className="text-muted-foreground">
-                  We couldn't load the guides right now. Please check back soon.
-                </p>
+        <section className="editorial-container py-10 lg:py-14">
+          {anyLoading ? (
+            <div className="border-y border-rule py-16 text-center">
+              <p className="font-serif text-2xl text-ink">Loading guides</p>
+            </div>
+          ) : anyError ? (
+            <div className="border-y border-rule py-12">
+              <h2 className="font-serif text-3xl text-ink">Guides are temporarily unavailable</h2>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-soft">
+                The WardCheck content desk could not be reached. Facility data and reporting
+                remain available.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href="/facilities" className="btn-ward">
+                  Browse facilities
+                </Link>
+                <Link href="/news" className="btn-outline-ink">
+                  Read news
+                </Link>
               </div>
-            ) : (
-              <div className="space-y-16">
-                {GUIDE_KINDS.map((guide) => {
-                  const data = kindQueries[guide.kind].data ?? [];
-                  const Icon = guideIcons[guide.kind];
-                  return (
-                    <section key={guide.kind}>
-                      <div className="mb-6 flex items-end justify-between gap-4">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <Icon className="h-5 w-5 text-primary" />
-                            <h2 className="text-2xl font-bold tracking-tight text-foreground">
-                              {guide.title}
-                            </h2>
-                          </div>
-                          <p className="text-muted-foreground">{guide.description}</p>
-                        </div>
-                        <Link
-                          to={`/guides/${guide.kind}`}
-                          className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:text-primary/80 transition-colors"
-                        >
-                          View all
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
+            </div>
+          ) : (
+            <div className="space-y-12">
+              {GUIDE_KINDS.map((guide) => {
+                const data = kindQueries[guide.kind].data ?? [];
+                return (
+                  <section key={guide.kind} aria-labelledby={`guide-${guide.kind}`}>
+                    <div className="mb-5 flex flex-col gap-2 border-b border-ink pb-3 sm:flex-row sm:items-end sm:justify-between">
+                      <div>
+                        <h2 id={`guide-${guide.kind}`} className="font-serif text-3xl font-medium tracking-[-0.025em] text-ink">
+                          {guide.title}
+                        </h2>
+                        <p className="mt-1 text-sm leading-6 text-slate-soft">{guide.description}</p>
                       </div>
+                      <Link
+                        href={`/guides/${guide.kind}`}
+                        className="shrink-0 text-sm font-semibold text-forest hover:underline"
+                      >
+                        View all
+                      </Link>
+                    </div>
 
-                      {data.length > 0 ? (
-                        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                          {data.map((item) => (
-                            <ArticleCard
-                              key={item.slug}
-                              title={item.title}
-                              slug={item.slug}
-                              excerpt={item.excerpt}
-                              category={guide.label}
-                              publishedAt={item.publishedAt}
-                              author={item.author?.name ?? null}
-                              imageUrl={getCmsImageUrl(item.featuredImage, "medium")}
-                              href={`/guides/${guide.kind}/${item.slug}`}
-                              ctaLabel={guide.ctaLabel}
-                            />
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="rounded-xl border border-dashed bg-muted/20 p-8 text-center text-sm text-muted-foreground">
-                          No {guide.label.toLowerCase()} published yet. Check back soon.
-                        </div>
-                      )}
-                    </section>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+                    {data.length > 0 ? (
+                      <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+                        {data.map((item) => (
+                          <ArticleCard
+                            key={item.slug}
+                            title={item.title}
+                            slug={item.slug}
+                            excerpt={item.excerpt}
+                            category={guide.label}
+                            categoryHref={`/guides/${guide.kind}`}
+                            publishedAt={item.publishedAt}
+                            author={item.author?.name ?? null}
+                            readingTime={estimateReadingTime(item.content)}
+                            imageUrl={getCmsImageUrl(item.featuredImage, "medium")}
+                            href={`/guides/${guide.kind}/${item.slug}`}
+                            ctaLabel={guide.ctaLabel}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="border-t border-rule py-6 text-sm text-slate-soft">
+                        No {guide.label.toLowerCase()} published yet. Check back soon.
+                      </p>
+                    )}
+                  </section>
+                );
+              })}
+            </div>
+          )}
         </section>
       </div>
     </AppLayout>

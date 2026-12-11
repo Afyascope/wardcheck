@@ -62,11 +62,19 @@ export function SearchBox({ variant = "search", value, onFilter }: SearchBoxProp
   };
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto" ref={wrapperRef}>
-      <form onSubmit={handleSubmit} className="relative">
+    <div className="relative mx-auto w-full max-w-2xl" ref={wrapperRef}>
+      <form onSubmit={handleSubmit} role="search" className="relative">
         <div className="relative flex items-center">
-          <Search className="absolute left-4 w-5 h-5 text-muted-foreground" />
+          <Search
+            aria-hidden="true"
+            className="absolute left-3.5 h-5 w-5 text-slate-soft"
+          />
+          <label htmlFor={isFilter ? "directory-filter" : "facility-search"} className="sr-only">
+            {isFilter ? "Filter facilities" : "Search healthcare facilities"}
+          </label>
           <Input
+            id={isFilter ? "directory-filter" : "facility-search"}
+            type="search"
             value={query}
             onChange={(e) => {
               updateQuery(e.target.value);
@@ -75,11 +83,11 @@ export function SearchBox({ variant = "search", value, onFilter }: SearchBoxProp
             onFocus={() => !isFilter && setIsOpen(true)}
             placeholder={
               isFilter
-                ? "Filter by facility name, county, or level..."
-                : "Search by facility name, county, or registration..."
+                ? "Search facility name or county"
+                : "Search by facility name, county, or registration"
             }
-            className={`w-full h-14 pl-12 text-lg rounded-full border-2 border-primary/20 focus-visible:border-primary shadow-sm bg-white ${
-              isFilter ? "pr-14" : "pr-4"
+            className={`h-12 w-full border border-ink/25 bg-paper pl-11 text-base text-ink shadow-none placeholder:text-slate-soft/70 focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/15 ${
+              isFilter ? "pr-12" : "pr-28"
             }`}
           />
           {isFilter ? (
@@ -88,14 +96,14 @@ export function SearchBox({ variant = "search", value, onFilter }: SearchBoxProp
               aria-label="Clear filter"
               onClick={() => updateQuery("")}
               disabled={!query}
-              className="absolute right-3 h-8 w-8 flex items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors disabled:opacity-0 disabled:pointer-events-none"
+              className="absolute right-2 flex h-9 w-9 items-center justify-center text-slate-soft transition-colors hover:text-ink disabled:pointer-events-none disabled:opacity-0"
             >
-              <X className="w-4 h-4" />
+              <X className="h-4 w-4" />
             </button>
           ) : (
             <button
               type="submit"
-              className="absolute right-2 px-4 h-10 bg-primary text-primary-foreground font-medium rounded-full hover:bg-primary/90 transition-colors"
+              className="absolute right-1.5 inline-flex h-9 items-center justify-center border border-ward-blue bg-ward-blue px-4 text-sm font-semibold text-white transition-colors hover:bg-[#163f62]"
             >
               Search
             </button>
@@ -104,44 +112,46 @@ export function SearchBox({ variant = "search", value, onFilter }: SearchBoxProp
       </form>
 
       {!isFilter && isOpen && debouncedQuery.length > 1 && (
-        <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-lg border overflow-hidden z-50">
+        <div className="absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden border border-rule bg-paper shadow-md">
           {hospitals && hospitals.length > 0 ? (
-            <ul className="py-2">
-              {hospitals.map(h => (
+            <ul className="py-1">
+              {hospitals.map((h) => (
                 <li key={h.id}>
                   <button
                     type="button"
-                    className="w-full text-left px-4 py-3 hover:bg-muted/50 transition-colors flex flex-col gap-0.5"
+                    className="flex w-full flex-col gap-0.5 px-4 py-3 text-left transition-colors hover:bg-sage/70"
                     onClick={() => {
                       setLocation(`/facility/${h.slug}`);
                       setIsOpen(false);
                       setInternalQuery("");
                     }}
                   >
-                    <div className="font-semibold text-foreground">{h.facilityName}</div>
-                    <div className="text-sm text-muted-foreground flex items-center gap-2">
-                      <span>{h.county} County • {h.level}</span>
+                    <div className="font-serif text-lg font-medium text-ink">{h.facilityName}</div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-soft">
+                      <span>
+                        {h.county} County, {h.level}
+                      </span>
                       <span className={getReportBadgeClasses(h.reportsReceived)}>
-                        {h.reportsReceived} report{h.reportsReceived !== 1 ? 's' : ''}
+                        {h.reportsReceived} report{h.reportsReceived !== 1 ? "s" : ""}
                       </span>
                     </div>
                   </button>
                 </li>
               ))}
-              <li className="border-t mt-2 pt-2">
+              <li className="border-t border-rule">
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="w-full text-left px-4 py-2 text-sm text-primary font-medium hover:bg-primary/5"
+                  className="w-full px-4 py-2.5 text-left text-sm font-semibold text-forest hover:bg-sage/70"
                 >
                   See all results for "{query}"
                 </button>
               </li>
             </ul>
           ) : (
-             <div className="p-4 text-center text-muted-foreground">
-               No facilities found matching "{query}"
-             </div>
+            <div className="p-4 text-center text-sm text-slate-soft">
+              No facilities found matching "{query}"
+            </div>
           )}
         </div>
       )}

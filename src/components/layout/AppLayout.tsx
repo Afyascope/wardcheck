@@ -1,14 +1,14 @@
-import { Navbar } from "./Navbar";
-import { Footer } from "./Footer";
+import { EditorialHeader } from "./EditorialHeader";
+import { EditorialFooter } from "./EditorialFooter";
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-[100dvh] flex flex-col font-sans">
-      <Navbar />
-      <main className="flex-1 flex flex-col">
+    <div className="flex min-h-[100dvh] flex-col bg-paper font-sans">
+      <EditorialHeader />
+      <main id="main-content" className="flex flex-1 flex-col">
         {children}
       </main>
-      <Footer />
+      <EditorialFooter />
     </div>
   );
 }

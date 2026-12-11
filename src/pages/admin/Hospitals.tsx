@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
-import { useListAdminHospitals, useCreateHospital, useUpdateHospital, useDeleteHospital, useImportHospitals, Hospital } from "@/hooks/api-client";
+import { useListAdminHospitals, useCreateHospital, useUpdateHospital, useDeleteHospital, useStartKmpdcSync, Hospital } from "@/hooks/api-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -28,7 +28,7 @@ export default function AdminHospitals() {
   const create = useCreateHospital();
   const update = useUpdateHospital();
   const remove = useDeleteHospital();
-  const importMutation = useImportHospitals();
+  const importMutation = useStartKmpdcSync();
 
   const [form, setForm] = useState({
     facilityName: "",
@@ -91,7 +91,7 @@ export default function AdminHospitals() {
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-3xl font-bold text-foreground">Facilities</h1>
         <div className="flex gap-3">
-          <Button variant="outline" onClick={() => importMutation.mutateAsync({})} disabled={importMutation.isPending}>
+          <Button variant="outline" onClick={() => importMutation.mutateAsync()} disabled={importMutation.isPending}>
             {importMutation.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
             Sync from KMPDC
           </Button>

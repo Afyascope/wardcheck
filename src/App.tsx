@@ -1,38 +1,61 @@
+import { Suspense, lazy } from "react";
 import { Switch, Route, Redirect, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
-import { Link } from "wouter";
 import { PageTracker } from "@/components/PageTracker";
-import { useSeo } from "@/hooks/use-seo";
 import { NotFoundPage } from "@/components/NotFound";
 
 import Home from "@/pages/Home";
-import Search from "@/pages/Search";
-import ReportedFacilities from "@/pages/ReportedFacilities";
-import RegisteredFacilities from "@/pages/RegisteredFacilities";
-import NoReportsFacilities from "@/pages/NoReportsFacilities";
-import ReportsDirectory from "@/pages/ReportsDirectory";
-import Facility from "@/pages/Facility";
-import Report from "@/pages/Report";
-import BlogList from "@/pages/BlogList";
-import BlogPost from "@/pages/BlogPost";
-import GuidesOverview from "@/pages/GuidesOverview";
-import GuideList from "@/pages/GuideList";
-import GuidePost from "@/pages/GuidePost";
-import About from "@/pages/About";
-import Privacy from "@/pages/Privacy";
-import Terms from "@/pages/Terms";
-import Contact from "@/pages/Contact";
+import { FullPageLoader } from "@/components/ui/loaders";
 
-import Login from "@/pages/admin/Login";
-import AdminDashboard from "@/pages/admin/Dashboard";
-import AdminHospitals from "@/pages/admin/Hospitals";
-import AdminReports from "@/pages/admin/Reports";
-import AdminNewReport from "@/pages/admin/NewReport";
-import AdminImports from "@/pages/admin/Imports";
-import { AppLayout } from "@/components/layout/AppLayout";
+const Search = lazy(() => import("@/pages/Search"));
+const ReportedFacilities = lazy(() => import("@/pages/ReportedFacilities"));
+const RegisteredFacilities = lazy(() => import("@/pages/RegisteredFacilities"));
+const NoReportsFacilities = lazy(() => import("@/pages/NoReportsFacilities"));
+const ReportsDirectory = lazy(() => import("@/pages/ReportsDirectory"));
+const Facility = lazy(() => import("@/pages/Facility"));
+const Report = lazy(() => import("@/pages/Report"));
+const BlogPost = lazy(() => import("@/pages/BlogPost"));
+const NewsPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.NewsPage })),
+);
+const WorkforcePage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.WorkforcePage })),
+);
+const SalaryPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.SalaryPage })),
+);
+const PolicyPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.PolicyPage })),
+);
+const ResearchPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.ResearchPage })),
+);
+const OpinionPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.OpinionPage })),
+);
+const CareersPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.CareersPage })),
+);
+const CategoryPage = lazy(() =>
+  import("@/pages/EditorialSection").then((module) => ({ default: module.CategoryPage })),
+);
+const GuidesOverview = lazy(() => import("@/pages/GuidesOverview"));
+const GuideList = lazy(() => import("@/pages/GuideList"));
+const GuidePost = lazy(() => import("@/pages/GuidePost"));
+const About = lazy(() => import("@/pages/About"));
+const Privacy = lazy(() => import("@/pages/Privacy"));
+const Terms = lazy(() => import("@/pages/Terms"));
+const Contact = lazy(() => import("@/pages/Contact"));
+
+const Login = lazy(() => import("@/pages/admin/Login"));
+const AdminDashboard = lazy(() => import("@/pages/admin/Dashboard"));
+const AdminHospitals = lazy(() => import("@/pages/admin/Hospitals"));
+const AdminReports = lazy(() => import("@/pages/admin/Reports"));
+const AdminNewReport = lazy(() => import("@/pages/admin/NewReport"));
+const AdminImports = lazy(() => import("@/pages/admin/Imports"));
 
 const queryClient = new QueryClient();
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -48,7 +71,8 @@ function AdminRoute({ component: Component }: { component: React.ComponentType }
 
 function AppRoutes() {
   return (
-    <Switch>
+    <Suspense fallback={<FullPageLoader />}>
+      <Switch>
       <Route path="/" component={Home} />
       <Route path="/search" component={Search} />
       <Route path="/reported-facilities" component={ReportedFacilities} />
@@ -57,8 +81,17 @@ function AppRoutes() {
       <Route path="/reports" component={ReportsDirectory} />
       <Route path="/facility/:slug" component={Facility} />
       <Route path="/report" component={Report} />
-      <Route path="/blog" component={BlogList} />
+      <Route path="/news" component={NewsPage} />
+      <Route path="/news/:slug" component={BlogPost} />
+      <Route path="/blog" component={NewsPage} />
       <Route path="/blog/:slug" component={BlogPost} />
+      <Route path="/workforce" component={WorkforcePage} />
+      <Route path="/salary" component={SalaryPage} />
+      <Route path="/policy" component={PolicyPage} />
+      <Route path="/research" component={ResearchPage} />
+      <Route path="/opinion" component={OpinionPage} />
+      <Route path="/careers" component={CareersPage} />
+      <Route path="/category/:slug" component={CategoryPage} />
       <Route path="/guides" component={GuidesOverview} />
       <Route path="/guides/:type/:slug" component={GuidePost} />
       <Route path="/guides/:type" component={GuideList} />
@@ -85,10 +118,11 @@ function AppRoutes() {
         <AdminRoute component={AdminImports} />
       </Route>
 
-      <Route>
-        <NotFoundPage />
-      </Route>
-    </Switch>
+        <Route>
+          <NotFoundPage />
+        </Route>
+      </Switch>
+    </Suspense>
   );
 }
 

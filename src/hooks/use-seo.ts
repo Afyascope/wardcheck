@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 
 export const SITE_URL = "https://www.wardcheck.co.ke";
+
+export function withBrandTitle(value: string): string {
+  const title = value.trim();
+  return /wardcheck/i.test(title) ? title : `${title} | WardCheck`;
+}
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/wardcheck-logo.png`;
 
 export type SeoOptions = {

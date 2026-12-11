@@ -1,91 +1,128 @@
-import { format } from "date-fns";
-import { ArrowRight, CalendarDays, Tag } from "lucide-react";
 import { Link } from "wouter";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 export interface ArticleCardData {
   title: string;
   slug: string;
   excerpt?: string | null;
   category?: string | null;
+  categoryHref?: string;
   publishedAt?: string | null;
   author?: string | null;
   imageUrl?: string | null;
+  readingTime?: number | null;
 }
 
 interface ArticleCardProps extends ArticleCardData {
   href: string;
   ctaLabel?: string;
   featured?: boolean;
+  tone?: "default" | "compact" | "plain";
 }
 
 export function ArticleCard({
   title,
-  slug,
   excerpt,
   category,
+  categoryHref,
   publishedAt,
   author,
   imageUrl,
+  readingTime,
   href,
   ctaLabel = "Read article",
   featured = false,
+  tone = "default",
 }: ArticleCardProps) {
+  const published = publishedAt ? new Date(publishedAt) : null;
+  const compact = tone === "compact";
+  const plain = tone === "plain";
+
   return (
-    <Link
-      href={href}
-      className="group flex h-full flex-col overflow-hidden rounded-lg border bg-card transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+    <article
+      className={cn(
+        "group flex h-full flex-col",
+        !plain && "border-t border-rule pt-4",
+        featured && "border-t-0 pt-0",
+      )}
     >
       {imageUrl && (
-        <div className={featured ? "aspect-[16/7] w-full overflow-hidden" : "aspect-[16/9] w-full overflow-hidden"}>
+        <Link
+          href={href}
+          tabIndex={-1}
+          aria-hidden="true"
+          className={cn(
+            "mb-4 block overflow-hidden bg-sage",
+            featured ? "aspect-[16/9]" : compact ? "aspect-[4/3]" : "aspect-[3/2]",
+          )}
+        >
           <img
             src={imageUrl}
-            alt={title}
+            alt=""
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            decoding="async"
+            className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-90"
           />
-        </div>
+        </Link>
       )}
 
-      <div className={featured ? "flex flex-1 flex-col p-8" : "flex flex-1 flex-col p-5"}>
-        {(category || publishedAt) && (
-          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">
-            {category && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2.5 py-0.5 font-semibold text-primary">
-                <Tag className="h-3 w-3" />
+      <div className="flex flex-1 flex-col">
+        <div className="meta flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          {category &&
+            (categoryHref ? (
+              <Link
+                href={categoryHref}
+                className="font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
+              >
                 {category}
-              </span>
-            )}
-            {publishedAt && (
-              <span className="inline-flex items-center gap-1">
-                <CalendarDays className="h-3 w-3" />
-                {format(new Date(publishedAt), "MMMM d, yyyy")}
-              </span>
-            )}
-            {author && <span className="truncate">By {author}</span>}
-          </div>
-        )}
+              </Link>
+            ) : (
+              <span className="font-semibold text-forest">{category}</span>
+            ))}
+          {published && <time dateTime={published.toISOString()}>{format(published, "MMM d, yyyy")}</time>}
+          {readingTime && <span>{readingTime} min read</span>}
+        </div>
 
         <h3
-          className={
+          className={cn(
+            "mt-2 font-serif font-medium tracking-[-0.02em] text-ink",
             featured
-              ? "text-2xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors"
-              : "text-lg font-bold tracking-tight text-foreground group-hover:text-primary transition-colors"
-          }
+              ? "text-3xl leading-[1.08] sm:text-4xl"
+              : compact
+                ? "text-lg leading-[1.18]"
+                : "text-[1.35rem] leading-[1.15]",
+          )}
         >
-          {title}
+          <Link
+            href={href}
+            className="decoration-forest/40 underline-offset-4 hover:underline"
+          >
+            {title}
+          </Link>
         </h3>
 
         {excerpt && (
-          <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+          <p
+            className={cn(
+              "mt-2 text-sm leading-6 text-slate-soft",
+              compact ? "line-clamp-2" : "line-clamp-3",
+            )}
+          >
             {excerpt}
           </p>
         )}
 
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-          {ctaLabel}
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </span>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-xs text-slate-soft">
+          {author ? <span>By {author}</span> : <span aria-hidden="true" />}
+          <Link
+            href={href}
+            className="font-semibold text-ink underline decoration-rule underline-offset-4 hover:text-forest hover:decoration-forest/40"
+          >
+            {ctaLabel}
+          </Link>
+        </div>
       </div>
-    </Link>
+    </article>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AppLayout } from "@/components/layout/AppLayout";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
 import { SearchBox } from "@/components/SearchBox";
 import { DirectoryTable } from "@/components/DirectoryTable";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -13,9 +14,9 @@ const PAGE_SIZE = 25;
 
 const SORT_LABELS: Record<FacilitySortValue, string> = {
   alphabetical: "Alphabetical",
-  "most-reports": "Most Reports",
+  "most-reports": "Most reports",
   newest: "Newest",
-  "recently-updated": "Recently Updated",
+  "recently-updated": "Recently updated",
 };
 
 type DirectoryPageProps = {
@@ -84,111 +85,121 @@ export function DirectoryPage({
 
   return (
     <AppLayout>
-      <div className="bg-muted/20 border-b py-10">
-        <div className="max-w-6xl mx-auto px-4">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-6">
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">{title}</h1>
-              <p className="text-sm text-muted-foreground mt-1 max-w-2xl">{description}</p>
+      <div className="flex-1">
+        <section className="border-b border-rule bg-sage/40">
+          <div className="editorial-container py-8 lg:py-12">
+            <Breadcrumbs
+              items={[{ name: "Home", href: "/" }, { name: "Facilities", href: "/facilities" }, { name: title }]}
+            />
+            <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-8">
+                <p className="text-sm font-semibold text-forest">Facility register</p>
+                <h1 className="display-lg mt-3 text-ink">{title}</h1>
+                <p className="mt-4 max-w-3xl text-lg leading-7 text-slate-soft">{description}</p>
+              </div>
+              <div className="lg:col-span-4 lg:text-right">
+                <p className="text-sm text-slate-soft">
+                  {isLoading && total === 0 ? (
+                    "Loading facilities"
+                  ) : (
+                    <>
+                      <span className="font-serif text-3xl font-medium text-ink tabular-nums">
+                        {total.toLocaleString()}
+                      </span>{" "}
+                      {total === 1 ? "facility" : "facilities"}
+                    </>
+                  )}
+                </p>
+              </div>
             </div>
-            <div className="text-sm text-muted-foreground whitespace-nowrap">
-              {isLoading && total === 0 ? (
-                "Loading…"
-              ) : (
-                <>
-                  <span className="font-semibold text-foreground">
-                    {total.toLocaleString()}
-                  </span>{" "}
-                  {total === 1 ? "facility" : "facilities"}
-                </>
+            <div className="mt-6 max-w-3xl">
+              <SearchBox variant="filter" value={query} onFilter={setQuery} />
+            </div>
+          </div>
+        </section>
+
+        <div className="editorial-container py-8 lg:py-10">
+          {showFacets && (
+            <div className="mb-6 flex flex-wrap items-end gap-3 border-b border-rule pb-5">
+              <SlidersHorizontal aria-hidden="true" className="mt-2.5 hidden h-4 w-4 text-slate-soft sm:block" />
+              <Select value={county || undefined} onValueChange={setCounty}>
+                <SelectTrigger className="h-10 w-44 rounded-none border-ink/25 bg-paper text-sm shadow-none">
+                  <SelectValue placeholder="All counties" />
+                </SelectTrigger>
+                <SelectContent className="rounded-none border-rule">
+                  {(filterOptions?.counties ?? []).map((c) => (
+                    <SelectItem key={c} value={c}>
+                      {c}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <Select value={ownership || undefined} onValueChange={setOwnership}>
+                <SelectTrigger className="h-10 w-52 rounded-none border-ink/25 bg-paper text-sm shadow-none">
+                  <SelectValue placeholder="All ownership types" />
+                </SelectTrigger>
+                <SelectContent className="rounded-none border-rule">
+                  {(filterOptions?.ownerships ?? []).map((o) => (
+                    <SelectItem key={o} value={o}>
+                      {o}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <Select value={level || undefined} onValueChange={setLevel}>
+                <SelectTrigger className="h-10 w-40 rounded-none border-ink/25 bg-paper text-sm shadow-none">
+                  <SelectValue placeholder="All levels" />
+                </SelectTrigger>
+                <SelectContent className="rounded-none border-rule">
+                  {(filterOptions?.levels ?? []).map((l) => (
+                    <SelectItem key={l} value={l}>
+                      {l}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <Select value={sort} onValueChange={(v) => setSort(v as FacilitySortValue)}>
+                <SelectTrigger className="h-10 w-44 rounded-none border-ink/25 bg-paper text-sm shadow-none">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="rounded-none border-rule">
+                  {FACILITY_SORT_VALUES.map((s) => (
+                    <SelectItem key={s} value={s}>
+                      {SORT_LABELS[s]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              {hasActiveFilters && (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline"
+                >
+                  <X aria-hidden="true" className="h-4 w-4" />
+                  Clear filters
+                </button>
               )}
             </div>
-          </div>
-          <SearchBox variant="filter" value={query} onFilter={setQuery} />
+          )}
+
+          <DirectoryTable
+            items={items}
+            total={total}
+            page={page}
+            pageSize={PAGE_SIZE}
+            onPageChange={setPage}
+            isLoading={isLoading}
+            variant={variant}
+          />
+          {isFetching && total > 0 && (
+            <p className="mt-4 text-center text-xs text-slate-soft">Updating results</p>
+          )}
         </div>
-      </div>
-
-      <div className="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
-        {showFacets && (
-          <div className="mb-6 flex flex-wrap items-end gap-3">
-            <SlidersHorizontal className="w-4 h-4 text-muted-foreground mt-2.5 hidden sm:block" />
-            <Select value={county || undefined} onValueChange={setCounty}>
-              <SelectTrigger className="w-44">
-                <SelectValue placeholder="All Counties" />
-              </SelectTrigger>
-              <SelectContent>
-                {(filterOptions?.counties ?? []).map((c) => (
-                  <SelectItem key={c} value={c}>
-                    {c}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={ownership || undefined} onValueChange={setOwnership}>
-              <SelectTrigger className="w-52">
-                <SelectValue placeholder="All Ownership Types" />
-              </SelectTrigger>
-              <SelectContent>
-                {(filterOptions?.ownerships ?? []).map((o) => (
-                  <SelectItem key={o} value={o}>
-                    {o}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={level || undefined} onValueChange={setLevel}>
-              <SelectTrigger className="w-40">
-                <SelectValue placeholder="All Levels" />
-              </SelectTrigger>
-              <SelectContent>
-                {(filterOptions?.levels ?? []).map((l) => (
-                  <SelectItem key={l} value={l}>
-                    {l}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={sort} onValueChange={(v) => setSort(v as FacilitySortValue)}>
-              <SelectTrigger className="w-44">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {FACILITY_SORT_VALUES.map((s) => (
-                  <SelectItem key={s} value={s}>
-                    {SORT_LABELS[s]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            {hasActiveFilters && (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline h-9"
-              >
-                <X className="w-4 h-4" />
-                Clear filters
-              </button>
-            )}
-          </div>
-        )}
-
-        <DirectoryTable
-          items={items}
-          total={total}
-          page={page}
-          pageSize={PAGE_SIZE}
-          onPageChange={setPage}
-          isLoading={isLoading}
-          variant={variant}
-        />
-        {isFetching && total > 0 && (
-          <p className="mt-4 text-xs text-muted-foreground text-center">Updating results…</p>
-        )}
       </div>
     </AppLayout>
   );

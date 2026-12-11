@@ -5,6 +5,7 @@ import {
   getCareerGuideBySlug,
   getCareerGuides,
   getCategories,
+  getCategoryBySlug,
   getSalaryGuideBySlug,
   getSalaryGuides,
   getTags,
@@ -32,12 +33,13 @@ const CMS_QUERY_CONFIG = {
 
 /* ── Articles ──────────────────────────────────────────────────────────── */
 
-export const getCmsArticlesQueryKey = (limit: number) => ["cms", "articles", limit] as const;
+export const getCmsArticlesQueryKey = (limit: number, categorySlug?: string) =>
+  ["cms", "articles", limit, categorySlug ?? "all"] as const;
 
-export function useCmsArticles(limit = 12) {
+export function useCmsArticles(limit = 12, categorySlug?: string) {
   return useQuery({
-    queryKey: getCmsArticlesQueryKey(limit),
-    queryFn: () => getArticles({ limit }),
+    queryKey: getCmsArticlesQueryKey(limit, categorySlug),
+    queryFn: () => getArticles({ limit, categorySlug }),
     ...CMS_QUERY_CONFIG,
   });
 }
@@ -104,6 +106,18 @@ export function useCmsCategories() {
   return useQuery({
     queryKey: getCmsCategoriesQueryKey(),
     queryFn: getCategories,
+    ...CMS_QUERY_CONFIG,
+  });
+}
+
+export const getCmsCategoryBySlugQueryKey = (slug: string) =>
+  ["cms", "categories", "slug", slug] as const;
+
+export function useCmsCategoryBySlug(slug: string) {
+  return useQuery({
+    queryKey: getCmsCategoryBySlugQueryKey(slug),
+    queryFn: () => getCategoryBySlug(slug),
+    enabled: !!slug,
     ...CMS_QUERY_CONFIG,
   });
 }

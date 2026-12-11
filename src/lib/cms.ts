@@ -126,11 +126,16 @@ function bySlugParams(slug: string, limit?: number): CmsParams {
 
 /* ── Articles ──────────────────────────────────────────────────────────── */
 
-export async function getArticles(params?: { limit?: number }): Promise<CmsArticle[]> {
-  const response = await cmsRequest<StrapiListResponse<CmsArticle>>(
-    "/articles",
-    listParams(params?.limit),
-  );
+export async function getArticles(params?: {
+  limit?: number;
+  categorySlug?: string;
+}): Promise<CmsArticle[]> {
+  const query: CmsParams = listParams(params?.limit);
+  if (params?.categorySlug) {
+    query["filters[category][slug][$eq]"] = params.categorySlug;
+  }
+
+  const response = await cmsRequest<StrapiListResponse<CmsArticle>>("/articles", query);
   return Array.isArray(response.data) ? response.data : [];
 }
 
@@ -206,6 +211,15 @@ export async function getCategories(): Promise<CmsCategory[]> {
     sort: "name:asc",
   });
   return response.data;
+}
+
+export async function getCategoryBySlug(slug: string): Promise<CmsCategory | null> {
+  const response = await cmsRequest<StrapiListResponse<CmsCategory>>("/categories", {
+    "filters[slug][$eq]": slug,
+    populate: CONTENT_POPULATE,
+    "pagination[pageSize]": 1,
+  });
+  return response.data[0] ?? null;
 }
 
 export async function getTags(): Promise<CmsTag[]> {

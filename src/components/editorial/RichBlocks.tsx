@@ -1,4 +1,5 @@
 import { getCmsImageUrl } from "@/lib/cms";
+import { getBlockText, slugifyHeading } from "@/lib/editorial";
 import type { CmsBlock, CmsInlineNode, CmsLinkNode, CmsMedia, CmsTextNode } from "@/types/cms";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -21,19 +22,30 @@ function ExternalLink({ url, children }: { url: string; children: React.ReactNod
     <a
       href={url}
       {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="font-medium text-primary underline underline-offset-4 hover:text-primary/80"
+      className="font-semibold text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
     >
       {children}
     </a>
   );
 }
 
-function InlineText({ node }: { node: CmsTextNode }) {
-  let content: React.ReactNode = node.text;
+function linkifyText(text: string): React.ReactNode {
+  const parts = text.split(/(https?:\/\/[^\s\]]+)/g);
+  return parts.map((part, index) =>
+    /^https?:\/\//i.test(part) ? (
+      <ExternalLink key={index} url={part}>
+        {part}
+      </ExternalLink>
+    ) : (
+      part
+    ),
+  );
+}
 
-  if (node.link?.url) {
-    content = <ExternalLink url={node.link.url}>{content}</ExternalLink>;
-  }
+function InlineText({ node }: { node: CmsTextNode }) {
+  let content: React.ReactNode = node.link?.url
+    ? <ExternalLink url={node.link.url}>{node.text}</ExternalLink>
+    : linkifyText(node.text);
   if (node.code) {
     content = (
       <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[0.875em]">
@@ -77,7 +89,7 @@ function InlineContent({ children }: { children: unknown }) {
 
 const headingLevel = (level: number) => Math.min(Math.max(level === 1 ? 2 : level, 2), 6);
 
-function Block({ block }: { block: unknown }) {
+function Block({ block, headingId }: { block: unknown; headingId?: string }) {
   if (!isRecord(block) || typeof block.type !== "string") return null;
 
   switch (block.type) {
@@ -87,7 +99,7 @@ function Block({ block }: { block: unknown }) {
     case "heading": {
       const level = typeof block.level === "number" ? block.level : 2;
       const Tag = `h${headingLevel(level)}` as "h2" | "h3" | "h4" | "h5" | "h6";
-      return <Tag><InlineContent children={block.children} /></Tag>;
+      return <Tag id={headingId}><InlineContent children={block.children} /></Tag>;
     }
 
     case "list": {
@@ -128,7 +140,7 @@ function Block({ block }: { block: unknown }) {
             src={src}
             alt={typeof image?.alternativeText === "string" ? image.alternativeText : typeof image?.name === "string" ? image.name : ""}
             loading="lazy"
-            className="w-full h-auto rounded-xl"
+            className="w-full h-auto"
           />
           {typeof image?.caption === "string" && <figcaption>{image.caption}</figcaption>}
         </figure>
@@ -147,11 +159,20 @@ function Block({ block }: { block: unknown }) {
 export function RichBlocks({ blocks }: { blocks?: CmsBlock[] | null }) {
   if (!Array.isArray(blocks) || blocks.length === 0) return null;
 
+  const used = new Map<string, number>();
+
   return (
-    <div className="prose prose-slate dark:prose-invert prose-lg max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-foreground prose-p:text-muted-foreground prose-li:text-muted-foreground prose-strong:text-foreground prose-a:text-primary prose-a:no-underline prose-img:rounded-xl prose-blockquote:border-primary/40 prose-blockquote:text-muted-foreground">
-      {blocks.map((block, index) => (
-        <Block key={index} block={block} />
-      ))}
+    <div className="prose-wardcheck">
+      {blocks.map((block, index) => {
+        let headingId: string | undefined;
+        if (block.type === "heading") {
+          const base = slugifyHeading(getBlockText(block));
+          const count = used.get(base) ?? 0;
+          used.set(base, count + 1);
+          headingId = count === 0 ? base : `${base}-${count + 1}`;
+        }
+        return <Block key={index} block={block} headingId={headingId} />;
+      })}
     </div>
   );
 }

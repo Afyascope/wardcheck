@@ -23,10 +23,12 @@ export class ApiError extends Error {
 }
 
 const appBasePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-const externalApiBase = (import.meta.env.VITE_API_BASE_URL ?? "").replace(
-  /\/$/,
-  "",
+const configuredApiBase = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/$/, "");
+const isLocalApiBase = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(
+  configuredApiBase,
 );
+const externalApiBase =
+  import.meta.env.PROD && isLocalApiBase ? "" : configuredApiBase;
 
 function buildUrl(path: string, params?: RequestOptions["params"]): string {
   const isAbsolutePath = /^https?:\/\//.test(path);

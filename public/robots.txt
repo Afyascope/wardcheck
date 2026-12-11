@@ -2,7 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /admin
-Disallow: /blog
 Disallow: /search
 
 Sitemap: https://www.wardcheck.co.ke/sitemap.xml
