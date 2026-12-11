@@ -217,9 +217,6 @@ export function EditorialHeader() {
               <Link href="/contact" className="hidden hover:text-forest hover:underline sm:inline">
                 Contact
               </Link>
-              <Link href="/admin/login" className="hover:text-forest hover:underline">
-                Sign in
-              </Link>
             </div>
           </div>
 

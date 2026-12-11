@@ -129,9 +129,6 @@ export function MobileNavigation({ open, onOpenChange }: MobileNavigationProps) 
               <Link href="/contact" onClick={() => onOpenChange(false)} className="hover:text-forest">
                 Contact
               </Link>
-              <Link href="/admin/login" onClick={() => onOpenChange(false)} className="hover:text-forest">
-                Sign in
-              </Link>
             </div>
           </div>
         </div>
